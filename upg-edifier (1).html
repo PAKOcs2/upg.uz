@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Upgrade | Колонки — Edifier</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --s1:#111111;
+  --s2:#1a1a1a;
+  --s3:#222222;
+  --b1:#2a2a2a;
+  --b2:#333333;
+  --acc:#e2ff00;
+  --acc2:#b8cc00;
+  --grn:#22c55e;
+  --txt:#f0f0f0;
+  --txt2:#aaaaaa;
+  --txt3:#666666;
+  --red:#ef4444;
+  --r:10px;
+  --font:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh;font-size:14px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--font)}
+img{display:block}
+
+/* SVG ICONS */
+.ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ══════════════ HEADER ══════════════ */
+header{
+  background:var(--s1);
+  border-bottom:1px solid var(--b1);
+  position:sticky;top:0;z-index:200;
+}
+.hdr-top{
+  max-width:1360px;margin:0 auto;padding:0 24px;
+  height:64px;display:flex;align-items:center;gap:16px;
+}
+/* Logo */
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo img{height:32px;width:auto;object-fit:contain}
+
+/* Search */
+.search{
+  flex:1;max-width:540px;
+  display:flex;align-items:center;
+  background:var(--s2);border:1px solid var(--b1);border-radius:8px;
+  overflow:hidden;transition:border-color .2s;
+}
+.search:focus-within{border-color:var(--acc)}
+.search input{
+  flex:1;background:none;border:none;outline:none;
+  padding:10px 14px;color:var(--txt);font-size:14px;font-family:var(--font);
+}
+.search input::placeholder{color:var(--txt3)}
+.search-btn{
+  background:var(--acc);border:none;padding:10px 16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.search-btn:hover{background:var(--acc2)}
+.search-btn svg{display:block}
+
+/* Header right actions */
+.hdr-right{display:flex;align-items:center;gap:4px;margin-left:auto}
+.hdr-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 12px;border-radius:8px;
+  color:var(--txt2);font-size:11px;font-weight:500;
+  background:none;border:none;transition:color .2s,background .2s;
+  position:relative;white-space:nowrap;
+}
+.hdr-btn:hover{color:var(--txt);background:var(--s2)}
+.hdr-btn svg{color:var(--txt2)}
+.hdr-btn:hover svg{color:var(--acc)}
+.badge-num{
+  position:absolute;top:5px;right:8px;
+  background:var(--red);color:#fff;
+  font-size:9px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.cur-toggle{
+  display:flex;align-items:center;gap:1px;
+  background:var(--s2);border:1px solid var(--b1);border-radius:6px;
+  padding:4px;font-size:12px;font-weight:600;
+  margin-right:8px;
+}
+.cur-btn{
+  padding:3px 8px;border-radius:4px;border:none;background:none;
+  color:var(--txt3);font-size:12px;font-weight:600;font-family:var(--font);
+  transition:all .15s;
+}
+.cur-btn.on{background:var(--acc);color:#000}
+
+/* ══════════════ NAV BAR ══════════════ */
+.nav-bar{
+  background:var(--s1);border-bottom:1px solid var(--b1);
+}
+.nav-inner{
+  max-width:1360px;margin:0 auto;padding:0 24px;
+  display:flex;gap:0;overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{
+  padding:12px 14px;font-size:13px;font-weight:500;color:var(--txt2);
+  white-space:nowrap;border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-link:hover{color:var(--txt)}
+.nav-link.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+
+/* ══════════════ BREADCRUMB ══════════════ */
+.bc{
+  max-width:1360px;margin:16px auto 0;padding:0 24px;
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt3);
+}
+.bc a{color:var(--txt3);transition:color .15s}
+.bc a:hover{color:var(--acc)}
+.bc-sep{color:var(--b2)}
+.bc-cur{color:var(--txt2)}
+
+/* ══════════════ LAYOUT ══════════════ */
+.layout{
+  max-width:1360px;margin:20px auto 60px;padding:0 24px;
+  display:grid;grid-template-columns:220px 1fr;gap:24px;
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+}
+
+/* ══════════════ SIDEBAR ══════════════ */
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.sb-box{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  overflow:hidden;
+}
+.sb-head{
+  padding:11px 16px;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);
+  border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;font-size:13px;
+  border-bottom:1px solid var(--b1);
+  transition:background .15s;cursor:pointer;
+}
+.sb-item:last-child{border-bottom:none}
+.sb-item:hover{background:var(--s2)}
+.sb-item input[type=checkbox]{
+  accent-color:var(--acc);width:15px;height:15px;flex-shrink:0;cursor:pointer;
+}
+.sb-item.active{color:var(--acc)}
+.sb-cnt{
+  margin-left:auto;background:var(--s2);
+  border-radius:20px;padding:1px 8px;font-size:11px;color:var(--txt3);
+}
+.price-range{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.price-range input[type=range]{accent-color:var(--acc);width:100%}
+.price-vals{display:flex;justify-content:space-between;font-size:11px;color:var(--txt3)}
+
+/* ══════════════ PRODUCTS SECTION ══════════════ */
+.prod-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;gap:12px;flex-wrap:wrap;
+}
+.prod-title{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.prod-count{font-size:13px;font-weight:400;color:var(--txt3)}
+.sort-sel{
+  background:var(--s1);border:1px solid var(--b1);border-radius:8px;
+  padding:8px 12px;color:var(--txt);font-size:13px;font-family:var(--font);
+  outline:none;cursor:pointer;
+}
+.sort-sel:focus{border-color:var(--acc)}
+
+.filter-chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(226,255,0,.08);border:1px solid rgba(226,255,0,.3);
+  color:var(--acc);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;
+}
+.chip-x{
+  background:none;border:none;color:var(--acc);font-size:15px;
+  line-height:1;padding:0;cursor:pointer;
+}
+
+/* ══════════════ PRODUCT GRID ══════════════ */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+  cursor:pointer;
+}
+.card:hover{
+  border-color:var(--acc);transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(226,255,0,.08);
+}
+
+/* Card image */
+.card-img{
+  position:relative;background:#161616;
+  padding:24px;display:flex;align-items:center;justify-content:center;
+  aspect-ratio:1;overflow:hidden;
+}
+.card-img img{
+  max-width:100%;max-height:150px;object-fit:contain;
+  transition:transform .3s;
+}
+.card:hover .card-img img{transform:scale(1.06)}
+
+.brand-tag{
+  position:absolute;top:10px;left:10px;
+  background:rgba(226,255,0,.1);color:var(--acc);
+  font-size:9px;font-weight:700;letter-spacing:.06em;
+  padding:2px 8px;border-radius:4px;border:1px solid rgba(226,255,0,.2);
+  text-transform:uppercase;
+}
+.wish-btn{
+  position:absolute;top:10px;right:10px;
+  background:var(--s1);border:1px solid var(--b1);border-radius:50%;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,background .2s;z-index:2;
+}
+.wish-btn:hover{border-color:var(--red)}
+.wish-btn.wished{border-color:var(--red);background:rgba(239,68,68,.1)}
+.wish-btn.wished svg{color:var(--red)}
+
+/* Card body */
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.stock{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--grn);font-weight:500}
+.stock-dot{width:6px;height:6px;background:var(--grn);border-radius:50%;flex-shrink:0}
+.card-name{font-size:13px;font-weight:600;color:var(--txt);line-height:1.4}
+.card-price{font-size:17px;font-weight:800;color:var(--acc);letter-spacing:-.3px}
+.card-price span{font-size:11px;font-weight:500;color:var(--txt3);margin-left:2px}
+.add-btn{
+  margin-top:auto;background:var(--acc);color:#000;border:none;
+  border-radius:7px;padding:10px 12px;font-size:13px;font-weight:700;
+  width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,transform .1s;
+}
+.add-btn:hover{background:var(--acc2)}
+.add-btn:active{transform:scale(.97)}
+
+/* ══════════════ MODAL — PRODUCT DETAIL ══════════════ */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);
+  z-index:500;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--s1);border:1px solid var(--b1);border-radius:16px;
+  width:100%;max-width:820px;max-height:90vh;overflow-y:auto;
+  position:relative;animation:fadeUp .25s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:var(--s2);border:1px solid var(--b1);border-radius:50%;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  color:var(--txt2);transition:border-color .2s,color .2s;z-index:2;
+}
+.modal-close:hover{border-color:var(--txt);color:var(--txt)}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:600px){.modal-inner{grid-template-columns:1fr}}
+
+/* Modal gallery */
+.modal-gallery{padding:24px;background:var(--s2);border-radius:16px 0 0 16px}
+@media(max-width:600px){.modal-gallery{border-radius:16px 16px 0 0}}
+.mg-main{
+  background:#161616;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;aspect-ratio:1;margin-bottom:12px;overflow:hidden;
+}
+.mg-main img{max-width:100%;max-height:220px;object-fit:contain}
+.mg-thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.mg-thumb{
+  width:60px;height:60px;background:#161616;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid transparent;overflow:hidden;cursor:pointer;transition:border-color .15s;
+  padding:4px;
+}
+.mg-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.mg-thumb.active,.mg-thumb:hover{border-color:var(--acc)}
+
+/* Modal info */
+.modal-info{padding:28px;display:flex;flex-direction:column;gap:14px}
+.mi-brand{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3)}
+.mi-name{font-size:18px;font-weight:800;line-height:1.3;color:var(--txt)}
+.mi-stock{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--grn);font-weight:600}
+.mi-price-row{display:flex;align-items:baseline;gap:8px}
+.mi-price{font-size:26px;font-weight:900;color:var(--acc)}
+.mi-cur{font-size:13px;color:var(--txt3);font-weight:500}
+.mi-actions{display:flex;flex-direction:column;gap:10px}
+.mi-cart{
+  background:var(--acc);color:#000;border:none;border-radius:9px;
+  padding:13px;font-size:15px;font-weight:700;font-family:var(--font);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s;
+}
+.mi-cart:hover{background:var(--acc2)}
+.mi-click{
+  background:var(--s2);color:var(--txt);border:1px solid var(--b2);border-radius:9px;
+  padding:12px;font-size:14px;font-weight:600;font-family:var(--font);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s;
+}
+.mi-click:hover{border-color:var(--acc)}
+.mi-divider{border:none;border-top:1px solid var(--b1);margin:2px 0}
+.mi-meta{display:flex;flex-direction:column;gap:8px}
+.mi-row{display:flex;justify-content:space-between;font-size:13px}
+.mi-row .lbl{color:var(--txt3)}
+.mi-row .val{color:var(--txt);font-weight:500}
+
+/* ══════════════ CART DRAWER ══════════════ */
+.drawer-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;display:none;
+}
+.drawer-bg.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;
+  background:var(--s1);border-left:1px solid var(--b1);
+  z-index:401;transform:translateX(100%);transition:transform .3s ease;
+  display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  padding:20px 24px;border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-head h3{font-size:16px;font-weight:700}
+.drawer-close{
+  background:none;border:none;color:var(--txt2);
+  display:flex;align-items:center;justify-content:center;
+  transition:color .15s;
+}
+.drawer-close:hover{color:var(--txt)}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 24px;display:flex;flex-direction:column;gap:12px}
+.drawer-empty{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;color:var(--txt3);font-size:14px;
+}
+.drawer-foot{padding:16px 24px;border-top:1px solid var(--b1)}
+.drawer-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
+.checkout-btn{
+  width:100%;background:var(--acc);color:#000;border:none;
+  border-radius:9px;padding:14px;font-size:15px;font-weight:700;font-family:var(--font);
+  transition:background .15s;
+}
+.checkout-btn:hover{background:var(--acc2)}
+/* Cart item */
+.ci{
+  display:flex;gap:12px;background:var(--s2);border-radius:8px;
+  padding:12px;border:1px solid var(--b1);
+}
+.ci-img{
+  width:60px;height:60px;background:#161616;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;
+}
+.ci-img img{max-width:100%;max-height:100%;object-fit:contain}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:12px;font-weight:600;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.ci-price{font-size:13px;font-weight:700;color:var(--acc);margin-top:4px}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{
+  background:var(--s1);border:1px solid var(--b2);border-radius:5px;
+  width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  color:var(--txt);font-size:16px;transition:border-color .15s;
+}
+.qty-btn:hover{border-color:var(--acc)}
+.qty-num{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+.ci-del{
+  background:none;border:none;color:var(--txt3);
+  display:flex;align-items:center;margin-left:auto;
+  transition:color .15s;align-self:flex-start;
+}
+.ci-del:hover{color:var(--red)}
+
+/* ══════════════ TOAST ══════════════ */
+.toast{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--s1);border:1px solid var(--acc);
+  color:var(--acc);padding:12px 20px;border-radius:10px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transform:translateY(80px);opacity:0;
+  transition:all .3s;z-index:999;pointer-events:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ══════════════ FOOTER ══════════════ */
+footer{background:var(--s1);border-top:1px solid var(--b1);padding:48px 24px 32px;margin-top:40px}
+.ft-inner{
+  max-width:1360px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px;
+}
+@media(max-width:800px){.ft-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.ft-inner{grid-template-columns:1fr}}
+.ft-col h4{
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:16px;
+}
+.ft-col a{display:block;color:var(--txt2);font-size:13px;margin-bottom:10px;transition:color .15s}
+.ft-col a:hover{color:var(--acc)}
+.ft-logo{margin-bottom:14px}
+.ft-logo img{height:28px;width:auto}
+.ft-desc{font-size:13px;color:var(--txt3);line-height:1.7;margin-bottom:20px}
+.ft-socials{display:flex;gap:10px;flex-wrap:wrap}
+.ft-soc{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s2);border:1px solid var(--b1);border-radius:8px;
+  padding:8px 12px;font-size:12px;font-weight:500;color:var(--txt2);
+  transition:border-color .2s,color .2s;
+}
+.ft-soc:hover{border-color:var(--acc);color:var(--acc)}
+.ft-soc svg{flex-shrink:0}
+.ft-phones a{
+  font-size:15px;font-weight:700;color:var(--acc);
+  display:block;margin-bottom:8px;
+}
+.ft-phones a:hover{color:var(--acc2)}
+.ft-addr{font-size:12px;color:var(--txt3);line-height:1.8;margin-top:10px}
+.ft-hours{font-size:12px;color:var(--grn);font-weight:600;margin-top:8px;
+  display:flex;align-items:center;gap:6px}
+.ft-bot{
+  max-width:1360px;margin:32px auto 0;padding-top:24px;
+  border-top:1px solid var(--b1);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--txt3);flex-wrap:wrap;gap:8px;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="hdr-top">
+    <!-- Logo -->
+    <a class="logo" href="#">
+      <img src="https://files.ox-sys.com/cache/300x_/image/d7/3d/17/d73d17452d7c7cd96e0f7e1e486fbb64538e33e4a91e9ef39b80a2603bcb2c31.png" alt="Upgrade"/>
+    </a>
+
+    <!-- Search -->
+    <div class="search">
+      <input type="text" placeholder="Qidiruv..."/>
+      <button class="search-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right buttons -->
+    <div class="hdr-right">
+      <div class="cur-toggle">
+        <button class="cur-btn on" onclick="setCur('UZS',this)">UZS</button>
+        <button class="cur-btn" onclick="setCur('USD',this)">USD</button>
+      </div>
+
+      <button class="hdr-btn" onclick="alert('Taqqoslash ro\'yxati bo\'sh')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
+        </svg>
+        <span>Taqqoslash</span>
+      </button>
+
+      <button class="hdr-btn" onclick="alert('Sevimlilar bo\'sh')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span>Sevimli</span>
+      </button>
+
+      <button class="hdr-btn" id="cartBtn" onclick="openDrawer()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span>Savat</span>
+        <span class="badge-num" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-link" href="#">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="7" height="7"/><rect x="15" y="3" width="7" height="7"/><rect x="2" y="14" width="7" height="7"/><rect x="15" y="14" width="7" height="7"/></svg>
+      Barcha kategoriyalar
+    </a>
+    <a class="nav-link" href="#">O'yin setlari</a>
+    <a class="nav-link" href="#">Monitorlar</a>
+    <a class="nav-link" href="#">Noutbuklar</a>
+    <a class="nav-link" href="#">Quloqchinlar</a>
+    <a class="nav-link" href="#">Klaviaturalar</a>
+    <a class="nav-link" href="#">Sichqonchalar</a>
+    <a class="nav-link active" href="#">Kolonkalar</a>
+    <a class="nav-link" href="#">Mikrofonlar</a>
+    <a class="nav-link" href="#">Wi-Fi Router</a>
+    <a class="nav-link" href="#">Aksessuarlar</a>
+  </div>
+</nav>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="bc">
+  <a href="#">Bosh sahifa</a>
+  <svg class="bc-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="#">Kolonkalar</a>
+  <svg class="bc-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <span class="bc-cur">Edifier</span>
+</div>
+
+<!-- ══ LAYOUT ══ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-box">
+      <div class="sb-head">Brend</div>
+      <label class="sb-item active">
+        <input type="checkbox" checked/> Edifier <span class="sb-cnt">8</span>
+      </label>
+      <label class="sb-item">
+        <input type="checkbox"/> HyperX <span class="sb-cnt">3</span>
+      </label>
+      <label class="sb-item">
+        <input type="checkbox"/> Logitech <span class="sb-cnt">5</span>
+      </label>
+      <label class="sb-item">
+        <input type="checkbox"/> JBL <span class="sb-cnt">4</span>
+      </label>
+    </div>
+
+    <div class="sb-box">
+      <div class="sb-head">Narx (UZS)</div>
+      <div class="price-range">
+        <input type="range" min="400000" max="2000000" value="2000000" id="priceRange" oninput="updatePrice(this.value)"/>
+        <div class="price-vals">
+          <span>400 000</span>
+          <span id="priceVal">2 000 000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-box">
+      <div class="sb-head">Turi</div>
+      <label class="sb-item">
+        <input type="checkbox"/> Gaming <span class="sb-cnt">4</span>
+      </label>
+      <label class="sb-item">
+        <input type="checkbox"/> Multimedia <span class="sb-cnt">4</span>
+      </label>
+    </div>
+
+    <div class="sb-box">
+      <div class="sb-head">Mavjudligi</div>
+      <label class="sb-item">
+        <input type="checkbox" checked/> Mavjud <span class="sb-cnt">8</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <section>
+    <div class="prod-hdr">
+      <div class="prod-title">
+        Kolonkalar
+        <span class="prod-count">8 mahsulot</span>
+      </div>
+      <select class="sort-sel" onchange="sortProducts(this.value)">
+        <option value="name_asc">Nomi (A–Z)</option>
+        <option value="name_desc">Nomi (Z–A)</option>
+        <option value="price_asc">Arzon avval</option>
+        <option value="price_desc">Qimmat avval</option>
+      </select>
+    </div>
+
+    <div class="filter-chips">
+      <div class="chip">
+        Edifier
+        <button class="chip-x" onclick="this.parentElement.remove()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<!-- ══ PRODUCT MODAL ══ -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-inner">
+      <div class="modal-gallery">
+        <div class="mg-main"><img id="mgMain" src="" alt=""/></div>
+        <div class="mg-thumbs" id="mgThumbs"></div>
+      </div>
+      <div class="modal-info">
+        <div class="mi-brand" id="miBrand"></div>
+        <div class="mi-name" id="miName"></div>
+        <div class="mi-stock">
+          <span class="stock-dot"></span>
+          Mavjud
+        </div>
+        <div class="mi-price-row">
+          <div class="mi-price" id="miPrice"></div>
+          <div class="mi-cur">UZS</div>
+        </div>
+        <div class="mi-actions">
+          <button class="mi-cart" id="miCartBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Savatga qo'shish
+          </button>
+          <button class="mi-click">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Bir marta bosib sotib olish
+          </button>
+        </div>
+        <hr class="mi-divider"/>
+        <div class="mi-meta">
+          <div class="mi-row"><span class="lbl">Ishlab chiqaruvchi</span><span class="val" id="miMfr"></span></div>
+          <div class="mi-row"><span class="lbl">Kafolat</span><span class="val">12 oy</span></div>
+          <div class="mi-row"><span class="lbl">Yetkazib berish</span><span class="val">Toshkent bo'ylab bepul</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CART DRAWER ══ -->
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Savat</h3>
+    <button class="drawer-close" onclick="closeDrawer()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <div class="drawer-total">
+      <span>Jami:</span>
+      <span id="drawerTotal"></span>
+    </div>
+    <button class="checkout-btn">Buyurtma berish</button>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-col">
+      <div class="ft-logo">
+        <img src="https://files.ox-sys.com/cache/300x_/image/36/84/a9/3684a9ad652f32fe908029134f13453dc3cf25b2de6381db2142fb463e0858ac.png" alt="Upgrade"/>
+      </div>
+      <p class="ft-desc">O'yin texnikasi va aksessuarlari bo'yicha O'zbekistondagi etakchi do'kon. Toshkentda 2 ta filial.</p>
+      <div class="ft-socials">
+        <a class="ft-soc" href="https://www.instagram.com/upguz" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          Instagram
+        </a>
+        <a class="ft-soc" href="https://t.me/UPGuz" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Telegram
+        </a>
+        <a class="ft-soc" href="https://youtube.com/@upguz" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+          </svg>
+          YouTube
+        </a>
+      </div>
+    </div>
+
+    <div class="ft-col">
+      <h4>Kompaniya</h4>
+      <a href="#">Biz haqimizda</a>
+      <a href="#">Nega biz?</a>
+      <a href="#">Bloggerlar</a>
+      <a href="#">O'yin klublari</a>
+      <a href="#">Kibersport</a>
+      <a href="#">Ommaviy oferta</a>
+    </div>
+
+    <div class="ft-col">
+      <h4>Qo'llab-quvvatlash</h4>
+      <a href="#">Yetkazib berish</a>
+      <a href="#">To'lov usuli</a>
+      <a href="#">Ko'p so'raladigan savollar</a>
+      <a href="#">Upgrade xizmati</a>
+    </div>
+
+    <div class="ft-col">
+      <h4>Bog'lanish</h4>
+      <div class="ft-phones">
+        <a href="tel:+998991242424">+998 (99) 124-24-24</a>
+        <a href="tel:+998971242424">+998 (97) 124-24-24</a>
+      </div>
+      <div class="ft-addr">
+        <div>📍 Toshkent, Navoiy ko'ch. 37</div>
+        <div>📍 Malika TRC, 24-do'kon</div>
+      </div>
+      <div class="ft-hours">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Har kuni 10:00 – 20:00
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2025 Upgrade. Barcha huquqlar himoyalangan.</span>
+    <span style="color:var(--acc);font-weight:600">upg.uz</span>
+  </div>
+</footer>
+
+<script>
+// ══ DATA ══
+const BASE = 'https://files.ox-sys.com/cache/300x_/image';
+const PRODUCTS = [
+  {
+    id:1, name:'Edifier Hecate G1500 Gaming Speaker Black Noir',
+    brand:'Edifier', price:465000,
+    imgs:[
+      `${BASE}/f2/ce/f9/f2cef9b6058c756af3f30ca79bbc9205d680d9cb7ff202e9b121f618b922db43.webp`,
+      `${BASE}/0c/87/26/0c87268b12b8e94c69e9e70fd08af2f38cbb18df1d52107bf56f33c02b4f0b2d.webp`,
+      `${BASE}/48/81/9d/48819dbf20a0b21293396142c96b5672e104565deb364dfd603957ac1159f95c.webp`,
+      `${BASE}/66/8b/05/668b05f9b81fdbfc206a6a0c2d7557920e51d777c4937fd2433cecc317f10b84.webp`,
+    ]
+  },
+  {
+    id:2, name:'Edifier Hecate G1500 Max',
+    brand:'Edifier', price:845000,
+    imgs:[
+      `${BASE}/d0/c0/28/d0c0289a3d1a99faabf0156dd4a9f74f88cfb4fd106d0bccbd22407c76d3b3f3.webp`,
+      `${BASE}/aa/7e/c1/aa7ec1b0e698018742617bd6534d9641ea9cbbd79a6d22c11dc57a9159e90244.webp`,
+      `${BASE}/9c/74/72/9c7472b3b3aac1809ea50c820e6bd7411fce7e7ad52f6140f743f141c9a93257.webp`,
+    ]
+  },
+  {
+    id:3, name:'Edifier Hecate G2000 PRO Black Noir Negro',
+    brand:'Edifier', price:1433000,
+    imgs:[
+      `${BASE}/e9/5b/45/e95b4521b7299ff56f1f66b81c5e207becb03a7fd56b17be8eb144bfc96b35a0.webp`,
+      `${BASE}/89/82/7e/89827e2e88e343706582479a05d0a46f9b9e8f4e7e9d5c2292a73f64065f184c.webp`,
+      `${BASE}/2d/73/7c/2d737ce1b08c512a7fa8804311013b6116a9d0f316970574d75e5b5a3c33aff9.webp`,
+    ]
+  },
+  {
+    id:4, name:'Edifier MG300 Multimedia Speaker Black',
+    brand:'Edifier', price:539000,
+    imgs:[
+      `${BASE}/74/f6/fb/74f6fbea27137dee29d525faa18d948676c1e0ca5d25ee13e664f7d77224c35b.webp`,
+      `${BASE}/01/d2/c1/01d2c1cdc810726dd05d473d2b009aafc52d0aab89f389da267025a08826f782.webp`,
+    ]
+  },
+  {
+    id:5, name:'Edifier QD35 Black Noir',
+    brand:'Edifier', price:1633500,
+    imgs:[
+      `${BASE}/4e/2f/89/4e2f89816449f38fbf735cd3e85a699b72e9d0935270af73c4c0f4874190a442.webp`,
+      `${BASE}/46/5a/a2/465aa2b628b0fcde7179efcdd290e166c43ab4c17952696bbae22adbd8223b95.webp`,
+      `${BASE}/51/4a/b4/514ab4315356bc35a1a1e43e5bb8c8cfb9b827b62f84651b3d5fa5898ab204d6.webp`,
+    ]
+  },
+  {
+    id:6, name:'Edifier QR30 White Blanc',
+    brand:'Edifier', price:1323000,
+    imgs:[
+      `${BASE}/46/55/7a/46557abeedcace97741c684e1bdec5f48660206661d38f1b51d3b9c66892bd13.webp`,
+      `${BASE}/f4/9b/38/f49b380c5448ae04a6c2ed0d6b2f4752aa711e408417e30d18925094930a365c.webp`,
+      `${BASE}/0d/8f/f4/0d8ff430d955a12669da79596f8a040d9bdd422b3d82b2c348130a717385dc6f.webp`,
+      `${BASE}/10/90/5b/10905b8541484ca629517b2108719b45eaad299fc21489c17647eb1a174f5739.webp`,
+    ]
+  },
+  {
+    id:7, name:'Edifier R19BT Black Noir',
+    brand:'Edifier', price:435000,
+    imgs:[
+      `${BASE}/01/eb/b2/01ebb2b7e77a3a8531ba3d594a1ffb469ca96f894b516537496c2cdfd8e814bf.webp`,
+      `${BASE}/26/18/68/261868c20b9bde289451e15218cb5bc02098c38e1ba7cf98e59520a145ed3187.webp`,
+      `${BASE}/54/e9/34/54e934fe30d7531b176829ec8885c00718a3d571364710e67e0ae7f1734823bc.webp`,
+      `${BASE}/9b/5c/60/9b5c60d8e99699fe4d4c2b916b0e26a9c9df2ce511d39b776312bf8df9d31625.webp`,
+    ]
+  },
+  {
+    id:8, name:'Edifier R990BT Black Noir',
+    brand:'Edifier', price:784000,
+    imgs:[
+      `${BASE}/d2/f4/a9/d2f4a9045a757acfea25a03c20e64718a971e18d990eda14a306c61f454d87db.webp`,
+      `${BASE}/17/72/e8/1772e870e680c852bd5351ab1647273ddb80f3c8a9d397109a6dcd7980e61634.webp`,
+      `${BASE}/07/b3/9f/07b39fe4f9061485a02f06c7a3218ec9bf76ef1cdeb491df4a5f26d4bebd00c6.webp`,
+    ]
+  }
+];
+
+// ══ STATE ══
+let cart = {}; // id: qty
+let wished = new Set();
+let cur = 'UZS';
+const USD_RATE = 12700;
+
+// ══ FORMAT ══
+function fmt(price) {
+  if(cur==='USD') return '$' + (price/USD_RATE).toFixed(0);
+  return price.toLocaleString('ru-RU') + ' UZS';
+}
+
+// ══ RENDER GRID ══
+function renderGrid(list) {
+  document.getElementById('grid').innerHTML = list.map(p => `
+    <div class="card" onclick="openModal(${p.id})">
+      <div class="card-img">
+        <span class="brand-tag">${p.brand}</span>
+        <button class="wish-btn ${wished.has(p.id)?'wished':''}" onclick="event.stopPropagation();toggleWish(${p.id},this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="${wished.has(p.id)?'#ef4444':'none'}" stroke="${wished.has(p.id)?'#ef4444':'currentColor'}" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+        <img src="${p.imgs[0]}" alt="${p.name}" loading="lazy"/>
+      </div>
+      <div class="card-body">
+        <div class="stock"><span class="stock-dot"></span>Mavjud</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-price" data-id="${p.id}">${fmt(p.price)} <span>${cur==='USD'?'':'UZS'}</span></div>
+        <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Savatga qo'shish
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let currentList = [...PRODUCTS];
+renderGrid(currentList);
+
+// ══ SORT ══
+function sortProducts(v) {
+  let s = [...PRODUCTS];
+  if(v==='name_asc') s.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(v==='name_desc') s.sort((a,b)=>b.name.localeCompare(a.name));
+  else if(v==='price_asc') s.sort((a,b)=>a.price-b.price);
+  else if(v==='price_desc') s.sort((a,b)=>b.price-a.price);
+  currentList = s;
+  renderGrid(s);
+}
+
+// ══ CURRENCY ══
+function setCur(c, btn) {
+  cur = c;
+  document.querySelectorAll('.cur-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderGrid(currentList);
+}
+
+// ══ WISHLIST ══
+function toggleWish(id, btn) {
+  if(wished.has(id)) wished.delete(id);
+  else wished.add(id);
+  const svg = btn.querySelector('svg');
+  const on = wished.has(id);
+  svg.setAttribute('fill', on?'#ef4444':'none');
+  svg.setAttribute('stroke', on?'#ef4444':'currentColor');
+  btn.classList.toggle('wished', on);
+  showToast(on ? 'Sevimliarga qo\'shildi' : 'Sevimlilardan olib tashlandi');
+}
+
+// ══ CART ══
+function addToCart(id) {
+  cart[id] = (cart[id]||0) + 1;
+  updateCartBadge();
+  renderDrawer();
+  const p = PRODUCTS.find(x=>x.id===id);
+  showToast(`"${p.name.slice(0,28)}..." savatga qo'shildi`);
+}
+function removeFromCart(id) {
+  delete cart[id];
+  updateCartBadge();
+  renderDrawer();
+}
+function changeQty(id, delta) {
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id]<=0) delete cart[id];
+  updateCartBadge();
+  renderDrawer();
+}
+function updateCartBadge() {
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = total;
+}
+function openDrawer() {
+  renderDrawer();
+  document.getElementById('drawerBg').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawerBg').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+function renderDrawer() {
+  const body = document.getElementById('drawerBody');
+  const foot = document.getElementById('drawerFoot');
+  const ids = Object.keys(cart).map(Number);
+  if(!ids.length) {
+    body.innerHTML = `
+      <div class="drawer-empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="color:#333">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span>Savat bo'sh</span>
+      </div>`;
+    foot.style.display='none'; return;
+  }
+  let total = 0;
+  body.innerHTML = ids.map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    total += p.price * cart[id];
+    return `
+      <div class="ci">
+        <div class="ci-img"><img src="${p.imgs[0]}" alt="${p.name}" loading="lazy"/></div>
+        <div class="ci-info">
+          <div class="ci-name">${p.name}</div>
+          <div class="ci-price">${fmt(p.price)}</div>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+            <span class="qty-num">${cart[id]}</span>
+            <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+          </div>
+        </div>
+        <button class="ci-del" onclick="removeFromCart(${id})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+          </svg>
+        </button>
+      </div>`;
+  }).join('');
+  document.getElementById('drawerTotal').textContent = fmt(total);
+  foot.style.display='block';
+}
+
+// ══ MODAL ══
+let activeModal = null;
+function openModal(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  activeModal = p;
+  document.getElementById('mgMain').src = p.imgs[0];
+  document.getElementById('mgMain').alt = p.name;
+  document.getElementById('mgThumbs').innerHTML = p.imgs.map((img,i)=>`
+    <div class="mg-thumb ${i===0?'active':''}" onclick="switchImg('${img}',this)">
+      <img src="${img}" alt="" loading="lazy"/>
+    </div>`).join('');
+  document.getElementById('miBrand').textContent = p.brand;
+  document.getElementById('miName').textContent = p.name;
+  document.getElementById('miPrice').textContent = fmt(p.price);
+  document.getElementById('miMfr').textContent = p.brand;
+  document.getElementById('miCartBtn').onclick = () => { addToCart(p.id); closeModal(); };
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function switchImg(src, el) {
+  document.getElementById('mgMain').src = src;
+  document.querySelectorAll('.mg-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══ TOAST ══
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toastMsg').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ══ PRICE RANGE ══
+function updatePrice(v) {
+  const formatted = (+v).toLocaleString('ru-RU');
+  document.getElementById('priceVal').textContent = formatted;
+}
+
+// ══ KEYBOARD ══
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeDrawer(); }});
+</script>
+</body>
+</html>
